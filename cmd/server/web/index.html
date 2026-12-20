@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KeuanganKu — Catatan Keuangan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#"><span class="brand-mark">K</span><span>Keuangan<span class="brand-light">Ku</span></span></a>
+  <div class="side-label">MENU UTAMA</div>
+  <nav>
+    <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+    <button class="nav-item" data-page="transactions"><span>⇄</span> Transaksi</button>
+    <button class="nav-item" data-page="categories"><span>▤</span> Kategori</button>
+    <button class="nav-item" data-page="reports"><span>◷</span> Laporan</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="help-card"><div class="help-icon">✦</div><b>Kelola keuanganmu</b><p>Catat setiap pemasukan dan pengeluaran agar lebih terkontrol.</p></div><div class="version">KEUANGANKU · v1.0.0</div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="top-left"><button class="mobile-menu" id="menuBtn">☰</button><div><div class="eyebrow">PERSONAL FINANCE</div><h1 id="pageTitle">Dashboard</h1></div></div><div class="top-right"><span class="today" id="today"></span><div class="avatar">A</div></div></header>
+<section class="page active" id="dashboardPage">
+  <div class="welcome"><div><h2>Selamat datang kembali! 👋</h2><p>Berikut ringkasan kondisi keuanganmu hari ini.</p></div><button class="btn btn-primary" id="quickAdd">＋ Tambah transaksi</button></div>
+  <div class="stat-grid">
+    <article class="stat-card balance"><div class="stat-top"><span>Total saldo bulan ini</span><span class="stat-icon">◈</span></div><div class="stat-value" id="balanceValue">Rp0</div><div class="stat-foot"><span class="dot white"></span> Pemasukan dikurangi pengeluaran</div></article>
+    <article class="stat-card"><div class="stat-top"><span>Total pemasukan</span><span class="stat-icon green">↗</span></div><div class="stat-value" id="incomeValue">Rp0</div><div class="stat-foot"><span class="dot green-dot"></span> Bulan berjalan</div></article>
+    <article class="stat-card"><div class="stat-top"><span>Total pengeluaran</span><span class="stat-icon orange">↘</span></div><div class="stat-value" id="expenseValue">Rp0</div><div class="stat-foot"><span class="dot orange-dot"></span> Bulan berjalan</div></article>
+    <article class="stat-card"><div class="stat-top"><span>Jumlah transaksi</span><span class="stat-icon purple">▤</span></div><div class="stat-value" id="countValue">0</div><div class="stat-foot"><span class="dot purple-dot"></span> Transaksi tercatat</div></article>
+  </div>
+  <div class="content-grid"><section class="panel chart-panel"><div class="panel-heading"><div><h3>Ringkasan arus kas</h3><p>Perbandingan pemasukan dan pengeluaran</p></div><span class="pill">Tahun ini</span></div><div class="chart-wrap"><canvas id="cashChart"></canvas></div></section>
+  <section class="panel"><div class="panel-heading"><div><h3>Komposisi keuangan</h3><p>Distribusi bulan ini</p></div></div><div class="donut-wrap"><canvas id="donutChart"></canvas><div class="donut-center"><b id="donutTotal">Rp0</b><span>Total arus kas</span></div></div><div class="legend"><span><i class="legend-dot income-bg"></i>Pemasukan</span><b id="legendIncome">Rp0</b></div><div class="legend"><span><i class="legend-dot expense-bg"></i>Pengeluaran</span><b id="legendExpense">Rp0</b></div></section></div>
+  <section class="panel recent-panel"><div class="panel-heading"><div><h3>Transaksi terbaru</h3><p>Aktivitas keuangan terakhir</p></div><button class="text-btn" data-goto="transactions">Lihat semua →</button></div><div class="table-wrap"><table><thead><tr><th>TRANSAKSI</th><th>KATEGORI</th><th>TANGGAL</th><th class="right">JUMLAH</th></tr></thead><tbody id="recentRows"></tbody></table></div></section>
+</section>
+<section class="page" id="transactionsPage"><div class="page-actions"><div><h2>Semua transaksi</h2><p>Kelola seluruh pemasukan dan pengeluaranmu.</p></div><button class="btn btn-primary" id="addTransaction">＋ Tambah transaksi</button></div><div class="panel filters"><div class="searchbox"><span>⌕</span><input id="searchInput" placeholder="Cari transaksi atau kategori..."></div><select id="typeFilter"><option value="">Semua jenis</option><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select><input type="date" id="fromFilter" aria-label="Dari tanggal"><input type="date" id="toFilter" aria-label="Sampai tanggal"><button class="btn btn-soft" id="resetFilter">Reset</button></div><section class="panel"><div class="table-wrap"><table><thead><tr><th>TRANSAKSI</th><th>KATEGORI</th><th>TANGGAL</th><th>JENIS</th><th class="right">JUMLAH</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table></div><div class="table-footer" id="transactionCount"></div></section></section>
+<section class="page" id="categoriesPage"><div class="page-actions"><div><h2>Kategori transaksi</h2><p>Atur kategori agar pencatatan lebih rapi.</p></div><button class="btn btn-primary" id="addCategory">＋ Tambah kategori</button></div><div class="category-grid" id="categoryGrid"></div></section>
+<section class="page" id="reportsPage"><div class="page-actions"><div><h2>Laporan keuangan</h2><p>Evaluasi arus kas berdasarkan periode.</p></div><select id="reportYear" class="year-select"></select></div><div class="stat-grid report-stats"><article class="stat-card"><div class="stat-top">Total pemasukan</div><div class="stat-value" id="reportIncome">Rp0</div></article><article class="stat-card"><div class="stat-top">Total pengeluaran</div><div class="stat-value" id="reportExpense">Rp0</div></article><article class="stat-card"><div class="stat-top">Selisih</div><div class="stat-value" id="reportBalance">Rp0</div></article></div><section class="panel"><div class="panel-heading"><div><h3>Performa bulanan</h3><p>Arus kas selama satu tahun</p></div></div><div class="chart-wrap report-chart"><canvas id="reportChart"></canvas></div></section></section>
+</main>
+</div>
+<div class="modal-backdrop" id="transactionModal"><div class="modal"><div class="modal-head"><div><h3 id="transactionModalTitle">Tambah transaksi</h3><p>Isi detail transaksi keuanganmu.</p></div><button class="close-btn" data-close="transactionModal">×</button></div><form id="transactionForm"><input type="hidden" id="transactionId"><label>Nama transaksi<input id="titleInput" required maxlength="100" placeholder="Contoh: Belanja bulanan"></label><div class="form-row"><label>Jenis transaksi<select id="transactionType"><option value="expense">Pengeluaran</option><option value="income">Pemasukan</option></select></label><label>Kategori<select id="categoryInput" required></select></label></div><div class="form-row"><label>Jumlah (Rp)<input id="amountInput" type="number" min="1" step="1" required placeholder="150000"></label><label>Tanggal<input id="dateInput" type="date" required></label></div><label>Catatan <span class="optional">(opsional)</span><textarea id="noteInput" rows="3" placeholder="Tambahkan catatan..."></textarea></label><div class="modal-actions"><button type="button" class="btn btn-soft" data-close="transactionModal">Batal</button><button class="btn btn-primary" type="submit">Simpan transaksi</button></div></form></div></div>
+<div class="modal-backdrop" id="categoryModal"><div class="modal small-modal"><div class="modal-head"><div><h3>Tambah kategori</h3><p>Buat kategori transaksi baru.</p></div><button class="close-btn" data-close="categoryModal">×</button></div><form id="categoryForm"><label>Nama kategori<input id="categoryName" required maxlength="50" placeholder="Contoh: Pendidikan"></label><label>Jenis kategori<select id="categoryType"><option value="expense">Pengeluaran</option><option value="income">Pemasukan</option></select></label><label>Warna kategori<input type="color" id="categoryColor" value="#64748b"></label><div class="modal-actions"><button type="button" class="btn btn-soft" data-close="categoryModal">Batal</button><button class="btn btn-primary">Simpan kategori</button></div></form></div></div>
+<div id="toast" class="toast"></div>
+<script src="/app.js"></script>
+</body></html>
